@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: applies dark: utilities when html.dark is present */
+@variant dark (&:is(.dark *));
+
+/* =========================================================
+   MODERN NEO-BRUTALIST DESIGN SYSTEM — CUNOC Scheduler AI
+   Primary:  #EA580C  (orange-600)
+   Borders:  2px solid black — always black in both modes. Rounded: rounded-3xl.
+   Shadows:  Hard solid black drop-shadow, no blur.
+             4px (neo-shadow) / 8px (neo-shadow-lg).
+   Textures: NONE. No grunge, noise, paper, or grain effects.
+   Dark mode: Black borders preserved. Only backgrounds and text adapt.
+   ========================================================= */
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand palette */
+  --color-primary: #ea580c;
+  --color-primary-hover: #c2410c;
+  --color-primary-fg: #ffffff;
+
+  /* Status palette */
+  --color-success: #00e676;
+  --color-danger: #ff5252;
+  --color-warning: #ffde03;
+  --color-cyan: #00e5ff;
+
+  /* Neutral anchors */
+  --color-neo-black: #0c0a09;
+  --color-neo-white: #fafaf8;
+}
+
+/* ---- Light mode tokens ---- */
+:root {
+  --bg: #fafaf8;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f4f2;
+  --fg: #0c0a09;
+  --fg-muted: #6b7280;
+  --border: #000000;
+  --border-muted: #d6d5d3;
+  --shadow-neo: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-lg: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-red: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-primary: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+/* ---- Dark mode tokens ---- */
+/* Borders stay black (signature Modern Neo-Brutalist rule). Backgrounds adapt. */
+.dark {
+  --bg: #111110;
+  --bg-surface: #1c1c1a;
+  --bg-muted: #262624;
+  --fg: #fafaf8;
+  --fg-muted: #9ca3af;
+  --border: #000000;
+  --border-muted: #3f3f3c;
+  --shadow-neo: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-lg: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-red: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-primary: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+/* ---- Base ---- */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection highlight */
+::selection {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+/* ---- Modern Neo-Brutalist utility classes ---- */
+.neo-border {
+  border: 2px solid #000000;
+  border-radius: 1.5rem; /* rounded-3xl */
+}
+
+.neo-shadow {
+  box-shadow: var(--shadow-neo);
+}
+
+.neo-shadow-lg {
+  box-shadow: var(--shadow-neo-lg);
+}
+
+.neo-shadow-red {
+  box-shadow: var(--shadow-neo-red);
+}
+
+.neo-shadow-primary {
+  box-shadow: var(--shadow-neo-primary);
+}
+
+/* Schedule matrix card — theory slot */
+.neo-card-theory {
+  background: var(--bg-surface);
+  border: 2px solid #000000;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-neo);
+}
+
+/* Schedule matrix card — lab slot */
+.neo-card-lab {
+  background: #00e5ff;
+  border: 2px solid #000000;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-neo);
+  color: #0c0a09;
+}
+
+/* Conflict blink animation for schedule cards */
+@keyframes conflict-blink {
+  0%,
+  100% {
+    border-color: #ff5252;
+    box-shadow: 4px 4px 0px 0px rgba(255, 82, 82, 1);
+  }
+  50% {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.neo-conflict {
+  border: 2px solid #ff5252;
+  border-radius: 1.5rem;
+  animation: conflict-blink 1s step-end infinite;
+}
+
+/* Empty / placeholder slot */
+.neo-slot-empty {
+  border: 2px dashed var(--border-muted);
+  border-radius: 1.5rem;
+  background: var(--bg-muted);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-muted);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
