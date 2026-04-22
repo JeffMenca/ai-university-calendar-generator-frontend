@@ -11,17 +11,55 @@ import {
   Info,
   ChevronLeft,
   ChevronRight,
+  Users,
+  BookOpen,
+  Clock,
+  TrendingUp,
+  Bell,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Panel", icon: LayoutDashboard },
-  { href: "/data", label: "Datos", icon: Database },
-  { href: "/schedule", label: "Horarios", icon: Calendar },
-  { href: "/reports", label: "Reportes", icon: BarChart3 },
-  { href: "/about", label: "Acerca de", icon: Info },
-] as const;
+interface NavItem {
+  href: string;
+  label: string;
+  icon: React.ComponentType<{
+    size?: number;
+    strokeWidth?: number;
+    className?: string;
+  }>;
+}
+
+interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+const NAV_SECTIONS: NavSection[] = [
+  {
+    title: "Administración (P1)",
+    items: [
+      { href: "/dashboard", label: "Panel", icon: LayoutDashboard },
+      { href: "/data", label: "Datos", icon: Database },
+      { href: "/schedule", label: "Horarios", icon: Calendar },
+      { href: "/reports", label: "Reportes", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "Estudiante (V2)",
+    items: [
+      { href: "/students", label: "Estudiantes", icon: Users },
+      { href: "/pensum", label: "Pensum", icon: BookOpen },
+      { href: "/my-schedule", label: "Mi Horario", icon: Clock },
+      { href: "/analytics", label: "Rendimiento", icon: TrendingUp },
+      { href: "/notifications", label: "Notificaciones", icon: Bell },
+    ],
+  },
+  {
+    title: "Info",
+    items: [{ href: "/about", label: "Acerca de", icon: Info }],
+  },
+];
 
 function subscribeSidebarChange(onStoreChange: () => void): () => void {
   if (typeof window === "undefined") {
@@ -95,34 +133,47 @@ export function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex flex-col gap-0.5 p-2 flex-1">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href;
-          return (
-            <Link
-              key={href}
-              href={href}
-              title={collapsed ? label : undefined}
-              className={cn(
-                "flex items-center gap-3 py-2.5 text-sm font-semibold transition-colors",
-                collapsed
-                  ? "justify-center px-0"
-                  : "px-3 uppercase tracking-wide",
-                isActive
-                  ? "bg-[#EA580C] text-white rounded-2xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
-                  : "text-white/60 hover:text-white hover:bg-white/10 rounded-2xl",
-                "focus:outline-none focus:ring-2 focus:ring-[#EA580C]/50",
-              )}
-            >
-              <Icon
-                size={15}
-                strokeWidth={isActive ? 2.5 : 2}
-                className="shrink-0"
-              />
-              {!collapsed && <span>{label}</span>}
-            </Link>
-          );
-        })}
+      <nav className="flex flex-col gap-0.5 p-2 flex-1 overflow-y-auto">
+        {NAV_SECTIONS.map((section, sectionIdx) => (
+          <div key={section.title}>
+            {sectionIdx > 0 && (
+              <div className="my-2 border-t border-white/10" />
+            )}
+            {!collapsed && (
+              <p className="px-3 pt-2 pb-1 text-[10px] font-black uppercase tracking-widest text-white/30">
+                {section.title}
+              </p>
+            )}
+            {section.items.map(({ href, label, icon: Icon }) => {
+              const isActive =
+                pathname === href || pathname.startsWith(href + "/");
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  title={collapsed ? label : undefined}
+                  className={cn(
+                    "flex items-center gap-3 py-2.5 text-sm font-semibold transition-colors",
+                    collapsed
+                      ? "justify-center px-0"
+                      : "px-3 uppercase tracking-wide",
+                    isActive
+                      ? "bg-[#EA580C] text-white rounded-2xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+                      : "text-white/60 hover:text-white hover:bg-white/10 rounded-2xl",
+                    "focus:outline-none focus:ring-2 focus:ring-[#EA580C]/50",
+                  )}
+                >
+                  <Icon
+                    size={15}
+                    strokeWidth={isActive ? 2.5 : 2}
+                    className="shrink-0"
+                  />
+                  {!collapsed && <span>{label}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
       {/* Footer */}

@@ -161,3 +161,40 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--fg-muted);
 }
+
+/* =============================================
+   V2 — PENSUM VISUALIZATION TOKENS & CLASSES
+   ============================================= */
+
+/* Pensum course card states */
+.pensum-course-won {
+  background: rgba(0, 230, 118, 0.15);
+  border: 2px solid #00e676;
+  border-radius: 1.5rem;
+}
+
+.pensum-course-available {
+  background: rgba(234, 88, 12, 0.1);
+  border: 2px solid #ea580c;
+  border-radius: 1.5rem;
+}
+
+.pensum-course-blocked {
+  background: var(--bg-muted);
+  border: 2px solid var(--border-muted);
+  border-radius: 1.5rem;
+  opacity: 0.6;
+}
+
+.pensum-course-failed {
+  background: rgba(255, 82, 82, 0.1);
+  border: 2px solid #ff5252;
+  border-radius: 1.5rem;
+}
+
+/* Prerequisite arrow overlay */
+.pensum-arrow {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+  fill: none;
+}
